@@ -1,0 +1,11 @@
+{
+  "name": "shopshot",
+  "version": "1.0.0",
+  "description": "Extract product images from any shopping site and export to Excel",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "author": "jungtaeinn",
+  "license": "MIT"
+}

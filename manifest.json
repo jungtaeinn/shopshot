@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "ShopShot",
+  "version": "1.0.0",
+  "description": "🛍️ 쇼핑몰 상품 페이지에서 이미지를 추출하여 엑셀로 다운로드합니다",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "ShopShot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/detection/utils/image-url.js",
+        "lib/detection/utils/high-res.js",
+        "lib/detection/utils/dom-helpers.js",
+        "lib/detection/utils/product-info.js",
+        "lib/detection/strategies/naver-gallery.js",
+        "lib/detection/strategies/direct-gallery.js",
+        "lib/detection/strategies/structural-gallery.js",
+        "lib/detection/strategies/scored-gallery.js",
+        "lib/detection/strategies/ancestor-traversal.js",
+        "lib/detection/index.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
